@@ -166,24 +166,19 @@ This is all the functionality you need to complete the assessment for this chall
   <summary>Further steps for CP02</summary>
 
   - Accessibility
-    - Check at least pages or two views (including a form - either edit location or edit event) with WAVE and correct any errors, contrast errors or alerts
-    - Manually check keyboard navigability of two pages or views (including a form) and document which pages you tested and any issues found
+    - Check at least pages or two views (including a form - either edit location or edit event) with WAVE
+    - Manually check keyboard navigability of two pages or views (including a form)
 
   - Performance
-    - Convert the current image files in the `public/images` folder from jpeg into a better performing format and size (Research which image formats work best for web)
+    - Convert the current image files in the `public/images` folder from jpeg into a better performing format and size
     - Check that the images still appear on the page. (You may need to modify the image source in `client/styles/main.css`)
 
-  - Refactoring and Technical Debt
-    - In this challenge, or a project of your own identify and fix specific examples of potential technical debt. Show the commit before and after resolving when submitting and explain the improvements made.
-      For example:
-      - Duplicated logic that could be extracted to a function
-      - Functions doing too many things (should be split)
-      - Unclear variable/function names
-      - Hardcoded values that should be constants
-      - Inconsistent code style or patterns
-      - Complex conditionals that could be simplified
+  - Testing
+    - Complete the frontend `client/__tests__/DeletingAnEvent.test.ts` test file to test delete functionality for an event
+    - Complete the backend `server/__tests__/DeletingAnEvent.test.ts` test file to test delete functionality for an event
+      - To complete the test, you will need to have completed the GET route from Step 7 including the 404 response
 
-  Check out the CP02 Trello ticket for more information
+  Check out the CP02 Assessment ticket for more information
 </details>
 <br>
 
@@ -297,10 +292,10 @@ Separation of concerns is the idea that a function, component, or file should ha
 
 ## Submitting this Challenge for Marking
 
-This challenge can be used for the following trello assessments:
+This challenge can be used for the following assessments:
  
 - **CP02** - Software Quality
-- **CP04** - Testing - Part two + three (test a database function and a server endpoint)
+
 
 --- 
 
