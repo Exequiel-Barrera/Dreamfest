@@ -10,6 +10,17 @@ const config = knexFile[environment]
 export const connection = knex(config)
 
 export async function getAllLocations() {
-  const locations: unknown[] = [] // TODO: replace this with your knex query
-  return locations as Location[]
+  const locations = await connection<Location>('locations').select()
+  return locations
+}
+export async function getLocationById(id: number) {
+  const location = await connection('locations').where({ 'id': id }).first()
+  return location as Location
+}
+
+export async function updateLocation(updateLocation: LocationData) {
+
+  return connection('locations')
+    .where({ 'id': updateLocation.id })
+    .update(updateLocation)
 }
