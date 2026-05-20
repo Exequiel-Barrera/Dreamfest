@@ -47,12 +47,13 @@ export default function EditLocationForm({ id, name, description }: Props) {
       />
       <label htmlFor="description">Description</label>
       <textarea
-        rows={4}
+        id="description"
         name="description"
         placeholder="Location description"
+        rows={4}
         onChange={handleChange}
         value={formState.description}
-      />
+/>
       <div></div>
       <button disabled={updateLocation.isPending}>Update location</button>{' '}
       <div></div>

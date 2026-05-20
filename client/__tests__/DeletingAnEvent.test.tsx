@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeAll } from 'vitest'
+import userEvent from '@testing-library/user-event'
 import nock from 'nock'
 
 import { setupApp } from './setup.tsx'
@@ -56,10 +57,34 @@ describe('Deleting an event', () => {
     expect(locationScope.isDone()).toBe(true)
   })
 
-  it.todo('deletes the event when the delete button is clicked', async () => {
-    // TODO: write client integration test for event delete
-    // ARRANGE
-    // ACT
-    // ASSERT
+ it('deletes the event when the delete button is clicked', async () => {
+  const eventScope = nock('http://localhost:3000')
+    .get('/api/v1/events/1')
+    .reply(200, fakeEvent)
+
+  const locationScope = nock('http://localhost:3000')
+    .get('/api/v1/locations')
+    .reply(200, fakeLocations)
+
+  const deleteScope = nock('http://localhost:3000')
+    .delete('/api/v1/events/1')
+    .reply(204)
+
+  const user = userEvent.setup()
+
+  // ARRANGE
+  const { ...screen } = setupApp('/events/1/edit')
+
+  const deleteButton = await screen.findByRole('button', {
+    name: /delete event/i,
   })
+
+  // ACT
+  await user.click(deleteButton)
+
+  // ASSERT
+  expect(eventScope.isDone()).toBe(true)
+  expect(locationScope.isDone()).toBe(true)
+  expect(deleteScope.isDone()).toBe(true)
+})
 })

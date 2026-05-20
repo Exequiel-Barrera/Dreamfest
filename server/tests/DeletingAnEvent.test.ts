@@ -17,7 +17,17 @@ afterAll(async () => {
 })
 
 describe('Deleting an Event', () => {
-  it.todo('can be deleted', async () => {
-    // TODO: write server integration test for event delete
+  it('can be deleted', async () => {
+    const eventBeforeDelete = await connection('events').where('id', 4).first()
+
+    expect(eventBeforeDelete).toBeTruthy()
+
+    const response = await request(server).delete('/api/v1/events/4')
+
+    expect(response.status).toBe(204)
+
+    const eventAfterDelete = await connection('events').where('id', 4).first()
+
+    expect(eventAfterDelete).toBeUndefined()
   })
 })
